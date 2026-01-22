@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meine erste Website!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .header {
+            background: #24292e;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 MEINE ERSTE LIVE WEBSITE!</h1>
+        <p>Hosted on GitHub Pages - 100% kostenlos</p>
+    </div>
+    
+    <div class="box">
+        <h2>🎯 Teste die Buttons:</h2>
+        <button onclick="document.getElementById('msg1').style.display='block'">
+            Klick mich!
+        </button>
+        <button onclick="changeText()">
+            Text ändern
+        </button>
+        <button onclick="toggleColor()">
+            Farbwechsel
+        </button>
+        
+        <div id="msg1" class="success">
+            ✅ Perfekt! Der Button funktioniert!<br>
+            Deine Website ist jetzt live im Internet!
+        </div>
+        
+        <div id="textArea" style="margin-top:20px;font-size:20px;">
+            Hier wird sich der Text ändern...
+        </div>
+    </div>
+    
+    <div class="box">
+        <h2>📊 Zähler:</h2>
+        <p>Klicks: <span id="counter">0</span></p>
+        <button onclick="counterUp()">+1</button>
+        <button onclick="counterDown()">-1</button>
+        <button onclick="resetCounter()">Reset</button>
+    </div>
+    
+    <div class="box">
+        <h2>ℹ️ Deine Website Info:</h2>
+        <p><strong>URL:</strong> https://DEIN-BENUTZERNAME.github.io</p>
+        <p><strong>Status:</strong> <span id="status">✅ Live und online!</span></p>
+        <p>Du kannst diesen Code jederzeit ändern!</p>
+    </div>
+
+    <script>
+        let count = 0;
+        
+        function counterUp() {
+            count++;
+            document.getElementById('counter').textContent = count;
+        }
+        
+        function counterDown() {
+            if(count > 0) count--;
+            document.getElementById('counter').textContent = count;
+        }
+        
+        function resetCounter() {
+            count = 0;
+            document.getElementById('counter').textContent = count;
+        }
+        
+        function changeText() {
+            const texts = [
+                "GitHub Pages ist genial!",
+                "Kostenlos hosten!",
+                "Funktioniert perfekt!",
+                "Du kannst jetzt coden!",
+                "🎉 Alles läuft!"
+            ];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            document.getElementById('textArea').innerHTML = 
+                `<strong>${randomText}</strong> (geändert um ${new Date().toLocaleTimeString()})`;
+        }
+        
+        function toggleColor() {
+            const body = document.body;
+            if(body.style.backgroundColor === 'black') {
+                body.style.backgroundColor = '#f0f0f0';
+                body.style.color = 'black';
+            } else {
+                body.style.backgroundColor = 'black';
+                body.style.color = 'white';
+            }
+        }
+        
+        // Initialisiere
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Website geladen!');
+        });
+    </script>
+</body>
+</html>
